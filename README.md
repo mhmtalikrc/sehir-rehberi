@@ -1,56 +1,102 @@
-# Welcome to your Expo app 👋
+# 📱 Şehir Rehberi - Denizli
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Hafta 20 ödevi olarak yaptığım React Native uygulaması. Bu haftaki konularımız
+React Native Maps + Lottie ve Testing (Jest + RNTL) idi, ben de ikisini tek bir
+uygulamada birleştirdim.
 
-## Get started
+Uygulama, Denizli'deki favori mekanlarımı (Pamukkale, Hierapolis, Kaklık
+Mağarası vb.) harita üzerinde gösteriyor, kullanıcının konumunu bulabiliyor ve
+mantık kısmı test edilmiş durumda.
 
-1. Install dependencies
+## Neden bu tema?
 
-   ```bash
-   npm install
-   ```
+Denizli'li olduğum için (ya da: Denizli'yi sevdiğim için) şehri konu aldım.
+Renk paletini de Pamukkale'nin beyaz travertenlerinden esinlenerek mavi-beyaz
+tonlarda seçtim - `theme/colors.ts` dosyasında hepsi tanımlı.
 
-2. Start the app
+## Özellikler
 
-   ```bash
-   npx expo start
-   ```
+- 🗺️ Denizli'ye odaklanmış harita (Google Maps)
+- 📍 5 farklı mekan, her birine tıklayınca isim + açıklama + puan gösteren
+  Callout açılıyor
+- ✨ Pamukkale mekanına özel Lottie animasyonlu marker
+- 🔷 Mekanları birleştiren gezi bölgesi (Polygon)
+- 📌 "Konumumu Bul" butonuyla kullanıcının kendi enlem/boylamını görebilmesi
+- ⏳ Harita yüklenirken Lottie animasyonlu loading ekranı (bonus)
+- ✅ Jest ile unit testler (haversine mesafe hesabı, en yakın mekan bulma)
+- ✅ React Native Testing Library ile component testleri (buton etkileşimi,
+  fetch mock'lu async test)
 
-In the output, you'll find options to open the app in a
+## Kullanılan teknolojiler
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Expo (React Native)
+- TypeScript
+- react-native-maps
+- expo-location
+- lottie-react-native
+- Jest + jest-expo
+- @testing-library/react-native
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Kurulum
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Google Maps'in çalışması için kendi API key'ini `app.json` içindeki
+`android.config.googleMaps.apiKey` alanına eklemen lazım (nasıl alınacağı
+aşağıda anlatılmış).
 
-### Other setup steps
+Sonra dev build alıp gerçek cihazda çalıştırman gerekiyor - Expo Go'da harita
+çalışmıyor (sebebini CEVAPLAR.md'de detaylı anlattım):
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npx expo prebuild -p android
+npx expo run:android
+```
 
-## Learn more
+## Testleri çalıştırma
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm test
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+10 test var, hepsi geçiyor (3 haversine, 3 en yakın mekan, 2 component/buton,
+2 fetch mock).
 
-## Join the community
+## Google Maps API Key nasıl alınır (kendim için not aldım)
 
-Join our community of developers creating universal apps.
+1. [Google Cloud Console](https://console.cloud.google.com)'da yeni proje aç
+2. "Maps SDK for Android"i etkinleştir
+3. Credentials kısmından API key oluştur
+4. Key'i, projenin paket adı ve SHA1 fingerprint'ine göre kısıtla (güvenlik için)
+5. Key'i `app.json`'a yapıştır
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Klasör yapısı
+
+```
+src/
+  components/    -> harita, callout, konum bilgisi, hava durumu component'leri
+  data/          -> Denizli mekan verileri
+  hooks/         -> konum alma hook'u
+  theme/         -> renk paleti
+  types/         -> TypeScript tipleri
+  util/          -> test edilen saf fonksiyonlar (haversine, en yakın mekan)
+```
+
+Mantığı UI'dan ayırmaya çalıştım ki `util/` altındaki fonksiyonları kolayca
+test edebileyim, hocanın istediği gibi.
+
+## Eksik/atlanan kısım
+
+Maestro ile e2e test bonus'unu yapamadım, çünkü Windows'ta çalıştırmak için
+WSL kurmak gerekiyormuş, onu bu ödev için kurmadım. Geri kalan her şeyi
+tamamladım.
+
+## Ekran görüntüleri
+
+<img width="945" height="2048" alt="WhatsApp Image 2026-08-10 at 13 05 44" src="https://github.com/user-attachments/assets/687b1bc3-552f-437b-b875-c297c8cdc25c" />
+<img width="945" height="2048" alt="WhatsApp Image 2026-08-10 at 13 05 44 (1)" src="https://github.com/user-attachments/assets/be6d4f02-ea26-4484-ae7e-7e870ffb926f" />
+<img width="945" height="2048" alt="WhatsApp Image 2026-08-10 at 13 05 44 (2)" src="https://github.com/user-attachments/assets/b5a3cf25-45a3-409d-a887-3f4fb525f0ec" />
+
+
