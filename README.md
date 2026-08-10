@@ -10,7 +10,7 @@ mantık kısmı test edilmiş durumda.
 
 ## Neden bu tema?
 
-Denizli'li olduğum için (ya da: Denizli'yi sevdiğim için) şehri konu aldım.
+Denizli'li olduğum için şehri konu aldım.
 Renk paletini de Pamukkale'nin beyaz travertenlerinden esinlenerek mavi-beyaz
 tonlarda seçtim - `theme/colors.ts` dosyasında hepsi tanımlı.
 
@@ -44,11 +44,10 @@ npm install
 ```
 
 Google Maps'in çalışması için kendi API key'ini `app.json` içindeki
-`android.config.googleMaps.apiKey` alanına eklemen lazım (nasıl alınacağı
-aşağıda anlatılmış).
+`android.config.googleMaps.apiKey` alanına eklemen lazım.
 
 Sonra dev build alıp gerçek cihazda çalıştırman gerekiyor - Expo Go'da harita
-çalışmıyor (sebebini CEVAPLAR.md'de detaylı anlattım):
+çalışmıyor:
 
 ```bash
 npx expo prebuild -p android
@@ -85,13 +84,7 @@ src/
 ```
 
 Mantığı UI'dan ayırmaya çalıştım ki `util/` altındaki fonksiyonları kolayca
-test edebileyim, hocanın istediği gibi.
-
-## Eksik/atlanan kısım
-
-Maestro ile e2e test bonus'unu yapamadım, çünkü Windows'ta çalıştırmak için
-WSL kurmak gerekiyormuş, onu bu ödev için kurmadım. Geri kalan her şeyi
-tamamladım.
+test edebileyim
 
 ## Ekran görüntüleri
 
