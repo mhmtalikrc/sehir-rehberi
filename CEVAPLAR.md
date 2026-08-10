@@ -34,10 +34,3 @@ komutlarını kullandım, telefonuma USB ile bağlayıp gerçek cihazda çalış
   modüllere dayanıyor, web'in öyle bir alt yapısı yok. Web için istenirse
   react-leaflet gibi ayrı bir kütüphane kullanmak gerekiyormuş.
 
-// Bonus ile ilgili not
-
-Maestro testini bu ödevde yapamadım çünkü Windows'ta Maestro'yu çalıştırmak
-için WSL (Linux ortamı) kurmak gerekiyor, bunu kurmaya vaktim/imkanım
-olmadığı için bu bonus maddeyi atladım. Geri kalan her şeyi (harita, marker,
-callout, lottie marker, polygon, konum bulma, unit testler, component
-testleri, fetch mock testi ve loading ekranı bonus'unu) tamamladım.
